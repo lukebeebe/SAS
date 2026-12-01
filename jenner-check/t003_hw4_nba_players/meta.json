@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_hw4_nba_players",
+  "source_file": "HW4.sas",
+  "source_blob_sha": "53919408b2ad16f001a55a162dad55d71b08f2db",
+  "source_commit": "014defff6da8eaf9e6127bfa5e358ccebbcef82e",
+  "notes": "HW4.sas unchanged except: the CSV import is replaced by a 100-row inline extract (name, height, weight) and the RTF paths are made relative."
+}

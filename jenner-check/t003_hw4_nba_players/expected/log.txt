@@ -1,0 +1,104 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          ods rtf file="HW4_LukeBeebe_lb943_nbaplayers.rtf" style=journal;
+5          /* import data */
+6          /* all_seasons.csv replaced by a 100-row inline extract (name, height, weight) */
+7          data all_seasons;
+8          infile datalines dsd;
+9          length player_name $40;
+10         input player_name $ player_height player_weight;
+11         datalines;
+112        ;
+113        run;
+NOTE: DATA WORK.ALL_SEASONS
+
+NOTE: Processing inline DATALINES (100 lines)
+
+NOTE: The data set WORK.ALL_SEASONS has 100 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+114        /* same simple random sample from HW1 */
+115        proc surveyselect data=all_seasons
+116        out=sample
+117        method=srs
+118        sampsize=30
+119        seed=123;
+120        run;
+NOTE: PROC SURVEYSELECT data=WORK.ALL_SEASONS
+
+121        /* uses quintiles to seperate player's positions beased on height and weight */
+122        data sample2;
+123        set sample;
+124        if player_height>=209.55 then height_position=5;
+125        if 203.2<=player_height<209.55 then height_position=4;
+126        if 198.12<=player_height<203.2 then height_position=3;
+127        if 193.04<=player_height<198.12 then height_position=2;
+128        if player_height<193.04 then height_position=1;
+129        if player_weight>=115.212 then weight_position=5;
+130        if 107.048<=player_weight<115.212 then weight_position=4;
+131        if 98.2027<=player_weight<107.048 then weight_position=3;
+132        if 92.3060<=player_weight<98.2027 then weight_position=2;
+133        if player_weight<92.3060 then weight_position=1;
+134        run;
+NOTE: DATA WORK.SAMPLE2
+
+
+NOTE: There were 30 observations read from the data set WORK.SAMPLE.
+NOTE: The data set WORK.SAMPLE2 has 30 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+135        /* create cross tab, chisq pval=0.0419 statistically significant relationship at a=0.05 */
+136        proc freq data=sample2;
+137        tables height_position*weight_position / chisq;
+138        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+139        /* ANOVA table, pval<.0001 the means of 'size' are not equal at a=0.05 */
+140        data sample3;
+141        set sample;
+142        if player_height>=205 then size='L';
+143        if 195<=player_height<205 then size='M';
+144        if player_height<195 then size='S';
+145        run;
+NOTE: DATA WORK.SAMPLE3
+
+
+NOTE: There were 30 observations read from the data set WORK.SAMPLE.
+NOTE: The data set WORK.SAMPLE3 has 30 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+146        proc glm data=sample3;
+147        class size;
+148        model player_height = size;
+149        run;
+150        /* paired t-test, pval<.0001 the means of player_height and player_weight are not equal */
+151        proc ttest data=sample3 alpha=0.05;
+NOTE: PROC GLM data=WORK.SAMPLE3
+
+NOTE: PROC GLM ODS Graphics generated.
+NOTE: PROC GLM statement used.
+152        paired player_height*player_weight;
+153        run;
+NOTE: PROC TTEST data=WORK.SAMPLE3
+
+NOTE: ODS plot written: ./ods_output/ttest_summarypanel.svg
+NOTE: ODS plot written: ./ods_output/ttest_qqplot.svg
+NOTE: ODS plot written: ./ods_output/ttest_profilesplot.svg
+NOTE: ODS plot written: ./ods_output/ttest_agreementplot.svg
+NOTE: PROC TTEST ODS Graphics generated.
+NOTE: PROC TTEST statement used.
+154        /* scatter plot, pval<.0001 r=0.7166 player_weight and player_height have a statistically significant linear relationship */
+155        proc corr data=sample3 plots=scatter(nvar=all);
+156        var player_weight player_height;
+157        run;
+NOTE: PROC CORR data=WORK.SAMPLE3
+
+NOTE: ODS plot written: ./ods_output/corr_scatterplot.svg
+158        ods rtf close;
+NOTE: ODS RTF: wrote report to /tmp/work/r_458fd12890c0449d84d998f93bef24bc/HW4_LukeBeebe_lb943_nbaplayers.rtf.
+NOTE: ODS plot written: ./ods_output/glm_boxplot.svg

@@ -1,0 +1,125 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          ods rtf file="HW3_LukeBeebe_lb943_nbaplayers.rtf" style=journal;
+5          /* import data */
+6          /* all_seasons.csv replaced by a 100-row inline extract (name, height, weight) */
+7          data all_seasons;
+8          infile datalines dsd;
+9          length player_name $40;
+10         input player_name $ player_height player_weight;
+11         datalines;
+112        ;
+113        run;
+NOTE: DATA WORK.ALL_SEASONS
+
+NOTE: Processing inline DATALINES (100 lines)
+
+NOTE: The data set WORK.ALL_SEASONS has 100 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+114        /* same simple random sample from HW1 */
+115        proc surveyselect data=all_seasons
+116        out=sample
+117        method=srs
+118        sampsize=30
+119        seed=123;
+120        run;
+NOTE: PROC SURVEYSELECT data=WORK.ALL_SEASONS
+
+121        /* uses quintiles to seperate player's positions based on height and weight */
+122        data sample2;
+123        set sample;
+124        if player_height>=209.55 then height_position=5;
+125        if 203.2<=player_height<209.55 then height_position=4;
+126        if 198.12<=player_height<203.2 then height_position=3;
+127        if 193.04<=player_height<198.12 then height_position=2;
+128        if player_height<193.04 then height_position=1;
+129        if player_weight>=115.212 then weight_position=5;
+130        if 107.048<=player_weight<115.212 then weight_position=4;
+131        if 98.2027<=player_weight<107.048 then weight_position=3;
+132        if 92.3060<=player_weight<98.2027 then weight_position=2;
+133        if player_weight<92.3060 then weight_position=1;
+134        run;
+NOTE: DATA WORK.SAMPLE2
+
+
+NOTE: There were 30 observations read from the data set WORK.SAMPLE.
+NOTE: The data set WORK.SAMPLE2 has 30 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+135        /* create bar charts */
+136        proc chart data=sample2;
+137        vbar height_position;
+138        title1 'Bar Chart of Positions in NBA by height n=30';
+139        run;
+NOTE: PROC CHART data=WORK.SAMPLE2
+
+NOTE: 30 rows read from dataset 'WORK.SAMPLE2'.
+140        proc chart data=sample2;
+141        vbar weight_position;
+142        title1 'Bar Chart of Positions in NBA by weight n=30';
+143        run;
+NOTE: PROC CHART data=WORK.SAMPLE2
+
+NOTE: 30 rows read from dataset 'WORK.SAMPLE2'.
+144        /* create histograms */
+145        proc univariate data=sample2;
+146        var height_position;
+147        histogram height_position;
+148        title1 'Freq of Positions in NBA by height n=30';
+149        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_height_position.svg
+150        proc univariate data=sample2;
+151        var weight_position;
+152        histogram weight_position;
+153        title1 'Freq of Positions in NBA by weight n=30';
+154        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_weight_position.svg
+155        /* create freq tables */
+156        proc freq data=sample2;
+157        tables height_position;
+158        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+159        proc freq data=sample2;
+160        tables weight_position;
+161        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+162        /* table for two classification vars */
+163        proc tabulate data=sample2;
+164        var height_position weight_position;
+165        table (height_position weight_position)*(N MEAN STD MIN MAX);
+166        title1 'Height vs Weight positioning';
+167        run;
+NOTE: PROC TABULATE
+168        /* boxplots for height and weight */
+169        proc sgplot data=sample2;
+170        vbox player_height;
+171        title1 'Height of NBA players n=30';
+172        run;
+NOTE: PROC SGPLOT data=WORK.SAMPLE2
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+173        proc sgplot data=sample2;
+174        vbox player_weight;
+175        title1 'Weight of NBA player n=30';
+176        run;
+NOTE: PROC SGPLOT data=WORK.SAMPLE2
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+177        /* scatter plot for height by weight */
+178        proc plot data=sample2;
+179        plot player_weight*player_height;
+180        run;
+181        ods rtf close;
+NOTE: ODS RTF: wrote report to /tmp/work/r_5df63de7d38b400396a57f9c517a99ed/HW3_LukeBeebe_lb943_nbaplayers.rtf.
+NOTE: PROC PLOT data=WORK.SAMPLE2
+
+NOTE: PROC PLOT produced 1 plot(s) from 30 observations.

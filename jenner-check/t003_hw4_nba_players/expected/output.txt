@@ -1,0 +1,148 @@
+                                                   The Jenner System               18:21 Tuesday, December 1, 2026     1
+
+                                               The SURVEYSELECT Procedure
+
+                                        Selection Method  Simple Random Sampling
+
+                                           Input Data Set         ALL_SEASONS
+                                           Random Number Seed     123        
+                                           Sample Size            30         
+                                           Selection Probability  0.3        
+                                           Sampling Weight        3.333333   
+                                           Output Data Set        SAMPLE     
+
+                                                   The Jenner System               18:21 Tuesday, December 1, 2026     2
+
+                                                   The FREQ Procedure
+
+                                      Table of height_position by weight_position
+
+                             height_position     weight_position
+
+                             Frequency|
+                             Percent  |
+                             Row Pct  |
+                             Col Pct  |       1|       2|       3|       4|       5|  Total
+                             ---------+--------+--------+--------+--------+--------+
+                                    1 |      7 |      1 |      0 |      0 |      0 |      8
+                                      |  23.33 |   3.33 |   0.00 |   0.00 |   0.00 |  26.67
+                                      |  87.50 |  12.50 |   0.00 |   0.00 |   0.00 |
+                                      |  63.64 |  25.00 |   0.00 |   0.00 |   0.00 |
+                             ---------+--------+--------+--------+--------+--------+
+                                    2 |      4 |      1 |      1 |      0 |      0 |      6
+                                      |  13.33 |   3.33 |   3.33 |   0.00 |   0.00 |  20.00
+                                      |  66.67 |  16.67 |  16.67 |   0.00 |   0.00 |
+                                      |  36.36 |  25.00 |  14.29 |   0.00 |   0.00 |
+                             ---------+--------+--------+--------+--------+--------+
+                                    3 |      0 |      2 |      1 |      0 |      0 |      3
+                                      |   0.00 |   6.67 |   3.33 |   0.00 |   0.00 |  10.00
+                                      |   0.00 |  66.67 |  33.33 |   0.00 |   0.00 |
+                                      |   0.00 |  50.00 |  14.29 |   0.00 |   0.00 |
+                             ---------+--------+--------+--------+--------+--------+
+                                    4 |      0 |      0 |      5 |      1 |      2 |      8
+                                      |   0.00 |   0.00 |  16.67 |   3.33 |   6.67 |  26.67
+                                      |   0.00 |   0.00 |  62.50 |  12.50 |  25.00 |
+                                      |   0.00 |   0.00 |  71.43 |  50.00 |  33.33 |
+                             ---------+--------+--------+--------+--------+--------+
+                                    5 |      0 |      0 |      0 |      1 |      4 |      5
+                                      |   0.00 |   0.00 |   0.00 |   3.33 |  13.33 |  16.67
+                                      |   0.00 |   0.00 |   0.00 |  20.00 |  80.00 |
+                                      |   0.00 |   0.00 |   0.00 |  50.00 |  66.67 |
+                             ---------+--------+--------+--------+--------+--------+
+                             Total          11        4        7        2        6       30
+                                         36.67    13.33    23.33     6.67    20.00   100.00
+
+                               Statistics for Table of height_position by weight_position
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                    16     45.0755    0.0001
+                                 Likelihood Ratio Chi-Square   16     49.0451    <.0001
+                                 Mantel-Haenszel Chi-Square     1     23.3532    <.0001
+                                 Phi Coefficient                       1.2258
+                                 Contingency Coefficient               0.7749
+                                 Cramer's V                            0.6129
+
+            WARNING: 100% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                                    Sample Size = 30
+
+
+                                                   The Jenner System               18:21 Tuesday, December 1, 2026     3
+
+                                                   The GLM Procedure
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              size             3  L M S   
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                   The GLM Procedure
+                                           Dependent Variable: player_height                     
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                   2     2294.475698  1147.237849    115.54    <.0001
+                       Error                  27      268.099822     9.929623                    
+                       Corrected Total        29     2562.575520                                 
+
+                                   R-Square  Coeff Var  Root MSE  player_height Mean
+                                   --------  ---------  --------  ------------------
+                                   0.895379   1.582401  3.151130            199.1360
+
+                            Source          DF    Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            size             2  2294.475698  1147.237849    115.54    <.0001
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            size             2  2294.475698  1147.237849    115.54    <.0001
+
+
+                                                   The Jenner System               18:21 Tuesday, December 1, 2026     4
+
+                                                  The TTEST Procedure
+                                       Difference:  player_height - player_weight
+
+                                      N      Mean   Std Dev   Std Err   Minimum   Maximum
+                               --------  --------  --------  --------  --------  --------
+                                     30     100.3    7.4787    1.3654   80.7302     116.2
+
+                                            95% CL Mean                  95% CL Std Dev
+                                   Mean     Lower     Upper   Std Dev     Lower     Upper
+                               --------  --------  --------  --------  --------  --------
+                                  100.3   97.5360     103.1    7.4787    5.9561   10.0537
+
+                                                    DF   t Value  Pr > |t|
+                                              --------  --------  --------
+                                                    29     73.48    <.0001
+
+
+                                                   The Jenner System               18:21 Tuesday, December 1, 2026     5
+
+                                                   The CORR Procedure
+
+                                       2  Variables:  player_weight player_height
+
+
+                                                   Simple Statistics
+
+                  Variable              N        Mean     Std Dev         Sum     Minimum     Maximum
+
+                  player_weight        30    98.80746    14.00300        2964    77.56423   124.73780
+                  player_height        30   199.13600     9.40025        5974   185.42000   215.90000
+
+
+                                       Pearson Correlation Coefficients, N = 30
+                                              Prob > |r| under H0: Rho=0
+
+                                                     player_weight  player_height
+
+                                      player_weight        1.00000        0.86802
+                                                                           <.0001
+
+                                      player_height        0.86802        1.00000
+                                                            <.0001

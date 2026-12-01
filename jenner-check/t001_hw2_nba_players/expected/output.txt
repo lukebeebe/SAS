@@ -1,0 +1,281 @@
+                                                   The Jenner System               18:21 Tuesday, December 1, 2026     1
+
+                                               The SURVEYSELECT Procedure
+
+                                        Selection Method  Simple Random Sampling
+
+                                           Input Data Set         ALL_SEASONS
+                                           Random Number Seed     123        
+                                           Sample Size            30         
+                                           Selection Probability  0.3        
+                                           Sampling Weight        3.333333   
+                                           Output Data Set        SAMPLE     
+
+                                                   The Jenner System               18:21 Tuesday, December 1, 2026     2
+
+                                                  The MEANS Procedure
+
+                     Variable     N            Mean         Std Dev         t Value        Pr > |t|
+                     ------------------------------------------------------------------------------
+                     height1     30      -1.4740000       9.4002486      -0.8588529       0.3974654
+                     weight1     30      -1.5625427      14.0029972      -0.6111833       0.5458396
+                     ------------------------------------------------------------------------------
+
+
+                                                   The Jenner System               18:21 Tuesday, December 1, 2026     3
+
+                                                The UNIVARIATE Procedure
+                                                Variable:  player_height
+
+                                                        Moments
+
+                            N                          30    Sum Weights                 30
+                            Mean                  199.136    Sum Observations       5974.08
+                            Std Deviation      9.40024857    Variance            88.3646731
+                            Skewness           0.09288683    Kurtosis            -1.1728689
+                            Uncorrected SS     1192216.97    Corrected SS        2562.57552
+                            Coeff Variation    4.72051692    Std Error Mean      1.71624273
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     199.1360     Std Deviation            9.40025
+                                 Median   198.1200     Variance                88.36467
+                                 Mode     195.5800     Range                   30.48000
+                                                       Interquartile Range     17.78000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  116.0302    Pr > |t|    <.0001
+                                    Sign           M        15    Pr >= |M|   <.0001
+                                    Signed Rank    S     232.5    Pr >= |S|   <.0001
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max      215.90
+                                                99%           215.90
+                                                95%           213.36
+                                                90%           212.09
+                                                75% Q3        208.28
+                                                50% Median    198.12
+                                                25% Q1        190.50
+                                                10%           186.69
+                                                5%            185.42
+                                                1%            185.42
+                                                0% Min        185.42
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                           185.42        22    210.82        20
+                                           185.42         5    210.82        28
+                                           185.42         4    213.36        21
+                                           187.96        14    213.36        23
+                                           187.96        10    215.90        15
+
+
+                                                   The Jenner System               18:21 Tuesday, December 1, 2026     4
+
+                                                The UNIVARIATE Procedure
+                                                Variable:  player_weight
+
+                                                        Moments
+
+                            N                          30    Sum Weights                 30
+                            Mean               98.8074573    Sum Observations    2964.22372
+                            Std Deviation      14.0029972    Variance            196.083932
+                            Skewness            0.2581319    Kurtosis             -0.927359
+                            Uncorrected SS     298573.843    Corrected SS        5686.43402
+                            Coeff Variation    14.1720044    Std Error Mean      2.55658582
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     98.80746     Std Deviation           14.00300
+                                 Median   98.20267     Variance               196.08393
+                                 Mode     90.71840     Range                   47.17357
+                                                       Interquartile Range     19.50446
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  38.64821    Pr > |t|    <.0001
+                                    Sign           M        15    Pr >= |M|   <.0001
+                                    Signed Rank    S     232.5    Pr >= |S|   <.0001
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max    124.7378
+                                                99%         124.7378
+                                                95%         122.4698
+                                                90%         120.2019
+                                                75% Q3      107.9549
+                                                50% Median   98.2027
+                                                25% Q1       88.4504
+                                                10%          80.5126
+                                                5%           79.3786
+                                                1%           77.5642
+                                                0% Min       77.5642
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                          77.5642         7   115.666        21
+                                          79.3786        30   117.934        20
+                                          79.3786         4   122.470         6
+                                          81.6466        14   122.470        15
+                                          81.6466        10   124.738        23
+
+
+                                                   The Jenner System               18:21 Tuesday, December 1, 2026     5
+
+                             Obs      Q_0      Q_20      Q_40      Q_60     Q_80     Q_100
+
+                              1     185.42    187.96    195.58    203.2    208.28    215.9
+
+
+                                                   The Jenner System               18:21 Tuesday, December 1, 2026     6
+
+                         Obs      Q_0        Q_20       Q_40       Q_60       Q_80      Q_100
+
+                          1     77.5642    83.9145    93.4400    102.285    112.264    124.738
+
+
+                                                   The Jenner System               18:21 Tuesday, December 1, 2026     7
+
+                                         Obs    player_name           position
+
+                                           1    Bob Sura                  2
+                                           2    Joe Smith                 4
+                                           3    Jamie Feick               4
+                                           4    Mark Baker                1
+                                           5    Derek Fisher              1
+                                           6    Anthony Mason             4
+                                           7    Rafer Alston              1
+                                           8    Erick Strickland          1
+                                           9    Anthony Carter            1
+                                          10    Tony Parker               1
+                                          11    Jerome Moiso              4
+                                          12    Walter McCarty            4
+                                          13    Tony Allen                2
+                                          14    George Hill               1
+                                          15    Robert Swift              5
+                                          16    Courtney Lee              2
+                                          17    John Salmons              3
+                                          18    James Harden              2
+                                          19    Matt Barnes               3
+                                          20    Vitor Faverani            5
+                                          21    Jason Collins             5
+                                          22    Jannero Pargo             1
+                                          23    Brook Lopez               5
+                                          24    Tristan Thompson          4
+                                          25    Manny Harris              2
+                                          26    Gary Clark                4
+                                          27    Malachi Richardson        3
+                                          28    Kelly Olynyk              5
+                                          29    Sekou Doumbouya           4
+                                          30    Jemerrio Jones            2
+
+
+                                                   The Jenner System               18:21 Tuesday, December 1, 2026     8
+
+                                         Obs    player_name           position
+
+                                           1    Bob Sura                  1
+                                           2    Joe Smith                 3
+                                           3    Jamie Feick               5
+                                           4    Mark Baker                1
+                                           5    Derek Fisher              1
+                                           6    Anthony Mason             5
+                                           7    Rafer Alston              1
+                                           8    Erick Strickland          2
+                                           9    Anthony Carter            1
+                                          10    Tony Parker               1
+                                          11    Jerome Moiso              3
+                                          12    Walter McCarty            3
+                                          13    Tony Allen                2
+                                          14    George Hill               1
+                                          15    Robert Swift              5
+                                          16    Courtney Lee              1
+                                          17    John Salmons              2
+                                          18    James Harden              3
+                                          19    Matt Barnes               3
+                                          20    Vitor Faverani            5
+                                          21    Jason Collins             5
+                                          22    Jannero Pargo             1
+                                          23    Brook Lopez               5
+                                          24    Tristan Thompson          4
+                                          25    Manny Harris              1
+                                          26    Gary Clark                3
+                                          27    Malachi Richardson        2
+                                          28    Kelly Olynyk              4
+                                          29    Sekou Doumbouya           3
+                                          30    Jemerrio Jones            1
+
+
+                                                   The Jenner System               18:21 Tuesday, December 1, 2026     9
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                             position    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    1           8       26.67             8        26.67
+                                    2           6       20.00            14        46.67
+                                    3           3       10.00            17        56.67
+                                    4           8       26.67            25        83.33
+                                    5           5       16.67            30       100.00
+
+                                                   The Jenner System               18:21 Tuesday, December 1, 2026    10
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                             position    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    1          11       36.67            11        36.67
+                                    2           4       13.33            15        50.00
+                                    3           7       23.33            22        73.33
+                                    4           2        6.67            24        80.00
+                                    5           6       20.00            30       100.00
+
+                                                   The Jenner System               18:21 Tuesday, December 1, 2026    11
+
+                                                   The CORR Procedure
+
+                                           1  With Variables:  player_weight
+                                           1       Variables:  player_height
+
+
+                                                   Simple Statistics
+
+                  Variable              N        Mean     Std Dev         Sum     Minimum     Maximum
+
+                  player_weight        30    98.80746    14.00300        2964    77.56423   124.73780
+                  player_height        30   199.13600     9.40025        5974   185.42000   215.90000
+
+
+                                        Pearson Correlation Coefficients, N = 30
+                                              Prob > |r| under H0: Rho=0
+
+                                                             player_height
+
+                                              player_weight        0.86802
+                                                                    <.0001

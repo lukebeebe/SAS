@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-01T18:21:23.040623Z",
+  "_captured_run_id": "r_5df63de7d38b400396a57f9c517a99ed",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROC PLOT produced 1 plot(s) from 30 observations.",
+    "NOTE: PROC SGPLOT data=WORK.SAMPLE2"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

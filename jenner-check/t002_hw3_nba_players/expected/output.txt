@@ -1,0 +1,274 @@
+                                                   The Jenner System               18:21 Tuesday, December 1, 2026     1
+
+                                               The SURVEYSELECT Procedure
+
+                                        Selection Method  Simple Random Sampling
+
+                                           Input Data Set         ALL_SEASONS
+                                           Random Number Seed     123        
+                                           Sample Size            30         
+                                           Selection Probability  0.3        
+                                           Sampling Weight        3.333333   
+                                           Output Data Set        SAMPLE     
+
+                                      Bar Chart of Positions in NBA by height n=30                                     2
+                                                                                   18:21 Tuesday, December 1, 2026
+
+
+Freq of height_position
+
+         |*****                     
+         |*****                     
+         |*****                     
+         |*****                     
+      10 +*****                     
+         |*****                     
+         |*****         *****       
+         |*****         *****       
+         |*****         *****       
+         |*****         *****       
+       5 +*****         *****  *****
+         |*****         *****  *****
+         |*****  *****  *****  *****
+         |*****  *****  *****  *****
+         |*****  *****  *****  *****
+         |                          
+         +--------------------------+
+            2      3      4      5  
+                height_position
+
+
+
+                                      Bar Chart of Positions in NBA by weight n=30                                     3
+                                                                                   18:21 Tuesday, December 1, 2026
+
+
+Freq of weight_position
+
+      15 +*****                     
+         |*****                     
+         |*****                     
+         |*****                     
+         |*****                     
+      10 +*****                     
+         |*****                     
+         |*****                     
+         |*****  *****              
+         |*****  *****         *****
+       5 +*****  *****         *****
+         |*****  *****         *****
+         |*****  *****         *****
+         |*****  *****  *****  *****
+         |*****  *****  *****  *****
+         |                          
+         +--------------------------+
+            2      3      4      5  
+                weight_position
+
+
+
+                                        Freq of Positions in NBA by height n=30                                        4
+                                                                                   18:21 Tuesday, December 1, 2026
+
+                                                The UNIVARIATE Procedure
+                                               Variable:  height_position
+
+                                                        Moments
+
+                            N                          30    Sum Weights                 30
+                            Mean               2.86666667    Sum Observations            86
+                            Std Deviation      1.50248836    Variance            2.25747126
+                            Skewness            0.0463783    Kurtosis            -1.5287334
+                            Uncorrected SS            312    Corrected SS        65.4666667
+                            Coeff Variation    52.4123846    Std Error Mean      0.27431559
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     2.866667     Std Deviation            1.50249
+                                 Median   3.000000     Variance                 2.25747
+                                 Mode     1.000000     Range                    4.00000
+                                                       Interquartile Range      3.00000
+
+     Note: The mode displayed is the smallest of 2 modes with a count of 8.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  10.45025    Pr > |t|    <.0001
+                                    Sign           M        15    Pr >= |M|   <.0001
+                                    Signed Rank    S     232.5    Pr >= |S|   <.0001
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max           5
+                                                99%                5
+                                                95%                5
+                                                90%                5
+                                                75% Q3             4
+                                                50% Median         3
+                                                25% Q1             1
+                                                10%                1
+                                                5%                 1
+                                                1%                 1
+                                                0% Min             1
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                                1        22         5        15
+                                                1        14         5        20
+                                                1        10         5        21
+                                                1         9         5        23
+                                                1         8         5        28
+
+
+                                        Freq of Positions in NBA by weight n=30                                        5
+                                                                                   18:21 Tuesday, December 1, 2026
+
+                                                The UNIVARIATE Procedure
+                                               Variable:  weight_position
+
+                                                        Moments
+
+                            N                          30    Sum Weights                 30
+                            Mean                      2.6    Sum Observations            78
+                            Std Deviation      1.54473522    Variance             2.3862069
+                            Skewness           0.43059338    Kurtosis             -1.254803
+                            Uncorrected SS            272    Corrected SS              69.2
+                            Coeff Variation     59.412893    Std Error Mean      0.28202877
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     2.600000     Std Deviation            1.54474
+                                 Median   2.500000     Variance                 2.38621
+                                 Mode     1.000000     Range                    4.00000
+                                                       Interquartile Range      3.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  9.218917    Pr > |t|    <.0001
+                                    Sign           M        15    Pr >= |M|   <.0001
+                                    Signed Rank    S     232.5    Pr >= |S|   <.0001
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max         5.0
+                                                99%              5.0
+                                                95%              5.0
+                                                90%              5.0
+                                                75% Q3           4.0
+                                                50% Median       2.5
+                                                25% Q1           1.0
+                                                10%              1.0
+                                                5%               1.0
+                                                1%               1.0
+                                                0% Min           1.0
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                                1        30         5         6
+                                                1        25         5        15
+                                                1        22         5        20
+                                                1        16         5        21
+                                                1        14         5        23
+
+
+                                        Freq of Positions in NBA by weight n=30                                        6
+                                                                                   18:21 Tuesday, December 1, 2026
+
+                                                   The FREQ Procedure
+
+                                                                      Cumulative    Cumulative
+                          height_position    Frequency     Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                                        1           8       26.67             8        26.67
+                                        2           6       20.00            14        46.67
+                                        3           3       10.00            17        56.67
+                                        4           8       26.67            25        83.33
+                                        5           5       16.67            30       100.00
+
+                                        Freq of Positions in NBA by weight n=30                                        7
+                                                                                   18:21 Tuesday, December 1, 2026
+
+                                                   The FREQ Procedure
+
+                                                                      Cumulative    Cumulative
+                          weight_position    Frequency     Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                                        1          11       36.67            11        36.67
+                                        2           4       13.33            15        50.00
+                                        3           7       23.33            22        73.33
+                                        4           2        6.67            24        80.00
+                                        5           6       20.00            30       100.00
+
+                                              Height vs Weight positioning         18:21 Tuesday, December 1, 2026     8
+
+ ----------------------------------------------------------------------------------------------------------------------
+ |                        height_position                         |                  weight_position                  |
+ |----------------------------------------------------------------+---------------------------------------------------|
+ |     N      |    Mean    |    Std     |    Min     |    Max     |     N      |    Mean    |    Std     |    Min     |
+ |------------+------------+------------+------------+------------+------------+------------+------------+------------|
+ |       30.00|        2.87|        1.50|        1.00|        5.00|       30.00|        2.60|        1.54|        1.00|
+ ----------------------------------------------------------------------------------------------------------------------
+ (CONTINUED)
+
+                                              Height vs Weight positioning         18:21 Tuesday, December 1, 2026     9
+
+                                                     --------------
+                                                     |weight_posi-|
+                                                     |    tion    |
+                                                     |------------|
+                                                     |    Max     |
+                                                     |------------|
+                                                     |        5.00|
+                                                     --------------
+
+
+                                               Weight of NBA player n=30           18:21 Tuesday, December 1, 2026    10
+
+ Plot of player_weight*player_height.  Legend: A = 1 obs, B = 2 obs, etc. 
+
+130 +                                                                     
+    |                                                                     
+    |                                       A                 A   A       
+120 +                                                                     
+    |                                       A            A    A           
+    |                                                                     
+110 +                                                    A                
+    |                                            A   A                    
+    |                                   A   B        B                    
+100 +                          A                                          
+    |                  A   A                                              
+    |                               B                                     
+ 90 +         A    A           B                                          
+    |                                                                     
+    |         A                A                                          
+ 80 +         A    B           A                                          
+    |              A                                                      
+    |                                                                     
+ 70 +                                                                     
+    ++----------------+----------------+----------------+----------------+
+     180              190              200              210              220
+                                  player_height
+
+

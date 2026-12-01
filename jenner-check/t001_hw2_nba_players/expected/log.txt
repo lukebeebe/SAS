@@ -1,0 +1,164 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          ods rtf file="HW2_LukeBeebe_lb943_nbaplayers.rtf" style=journal;
+5          /* import data */
+6          /* all_seasons.csv replaced by a 100-row inline extract (name, height, weight) */
+7          data all_seasons;
+8          infile datalines dsd;
+9          length player_name $40;
+10         input player_name $ player_height player_weight;
+11         datalines;
+112        ;
+113        run;
+NOTE: DATA WORK.ALL_SEASONS
+
+NOTE: Processing inline DATALINES (100 lines)
+
+NOTE: The data set WORK.ALL_SEASONS has 100 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+114        /* same simple random sample from HW1 */
+115        proc surveyselect data=all_seasons
+116        out=sample
+117        method=srs
+118        sampsize=30
+119        seed=123;
+120        run;
+NOTE: PROC SURVEYSELECT data=WORK.ALL_SEASONS
+
+121        /* avg_height=200.61 cm avg_weight=100.37 kg (from population data) */
+122        data sample1;
+123        set sample;
+124        height1=player_height-200.61;
+125        weight1=player_weight-100.37;
+126        run;
+NOTE: DATA WORK.SAMPLE1
+
+
+NOTE: There were 30 observations read from the data set WORK.SAMPLE.
+NOTE: The data set WORK.SAMPLE1 has 30 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+127        /* t-test on player's heights and weights */
+128        proc means data=sample1 n mean std t prt;
+129        var height1 weight1;
+130        run; /* We do not reject the null on either */
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+131        /* finds quintiles */
+132        proc univariate data=sample;
+133        var player_height;
+134        output out=quintile_height
+135        pctlpts = 0 20 40 60 80 100
+136        pctlpre = Q_;
+137        run;
+NOTE: PROC UNIVARIATE
+NOTE: Output dataset WORK.QUINTILE_HEIGHT has 1 observations and 6 variables.
+138        proc univariate data=sample;
+139        var player_weight;
+140        output out=quintile_weight
+141        pctlpts = 0 20 40 60 80 100
+142        pctlpre = Q_;
+143        run;
+NOTE: PROC UNIVARIATE
+NOTE: Output dataset WORK.QUINTILE_WEIGHT has 1 observations and 6 variables.
+144        proc print data=quintile_height;
+145        run;
+NOTE: PROC PRINT data=WORK.QUINTILE_HEIGHT
+
+NOTE: PROC PRINT completed: 1 observations printed, 6 variables
+
+NOTE: There were 1 observations read from the data set WORK.QUINTILE_HEIGHT.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+146        proc print data=quintile_weight;
+147        run;
+NOTE: PROC PRINT data=WORK.QUINTILE_WEIGHT
+
+NOTE: PROC PRINT completed: 1 observations printed, 6 variables
+
+NOTE: There were 1 observations read from the data set WORK.QUINTILE_WEIGHT.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+148        /* uses quintiles to seperate player's positions based on height and weight */
+149        data sample2;
+150        set sample;
+151        if player_height>=209.55 then position=5;
+152        if 203.2<=player_height<209.55 then position=4;
+153        if 198.12<=player_height<203.2 then position=3;
+154        if 193.04<=player_height<198.12 then position=2;
+155        if player_height<193.04 then position=1;
+156        run;
+NOTE: DATA WORK.SAMPLE2
+
+
+NOTE: There were 30 observations read from the data set WORK.SAMPLE.
+NOTE: The data set WORK.SAMPLE2 has 30 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+157        data sample3;
+158        set sample;
+159        if player_weight>=115.212 then position=5;
+160        if 107.048<=player_weight<115.212 then position=4;
+161        if 98.2027<=player_weight<107.048 then position=3;
+162        if 92.3060<=player_weight<98.2027 then position=2;
+163        if player_weight<92.3060 then position=1;
+164        run;
+NOTE: DATA WORK.SAMPLE3
+
+
+NOTE: There were 30 observations read from the data set WORK.SAMPLE.
+NOTE: The data set WORK.SAMPLE3 has 30 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+165        proc print data=sample2;
+166        var player_name position;
+167        run;
+NOTE: PROC PRINT data=WORK.SAMPLE2
+
+NOTE: PROC PRINT completed: 30 observations printed, 2 variables
+
+NOTE: There were 30 observations read from the data set WORK.SAMPLE2.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+168        proc print data=sample3;
+169        var player_name position;
+170        run;
+NOTE: PROC PRINT data=WORK.SAMPLE3
+
+NOTE: PROC PRINT completed: 30 observations printed, 2 variables
+
+NOTE: There were 30 observations read from the data set WORK.SAMPLE3.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+171        proc freq data=sample2;
+172        tables position;
+173        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+174        proc freq data=sample3;
+175        tables position;
+176        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+177        /* interesting the quintiles didn't work out for player_height,
+178        might've messed up somewhere */
+179        proc corr data=sample;
+180        var player_height;
+181        with player_weight;
+182        run;
+NOTE: PROC CORR data=WORK.SAMPLE
+
+183        /* strong, positive correlation between the variables at R^2=0.71655 */
+184        ods rtf close;
+NOTE: ODS RTF: wrote report to /tmp/work/r_0e4222443614416a9014a90ad767404f/HW2_LukeBeebe_lb943_nbaplayers.rtf.
